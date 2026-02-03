@@ -1,0 +1,220 @@
+.agenda-page {
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.agenda-content {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.agenda-header {
+  text-align: center;
+  position: relative;
+  width: 100%;
+  margin-bottom: 60px;
+}
+
+.sprint-subtitle {
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  font-weight: 300;
+  margin: 10px 0;
+  letter-spacing: 2px;
+}
+
+.date-badge {
+  background-color: #FF595A;
+  padding: 5px 25px;
+  font-size: clamp(1rem, 4vw, 2rem);
+  font-weight: 300;
+  margin-bottom: 5px;
+  display: inline-block;
+}
+
+.timeline-wrapper::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.phase-sidebar {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.phase-img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  object-fit: contain;
+}
+
+.phase-img2 {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  object-fit: contain;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+/* DAY 2 CONTAINER - CENTRÉ */
+.day2 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
+
+/* DAY-CARD2 - CENTRÉ PAR DÉFAUT */
+.day-card2 {
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.timeline-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+.phase-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  width: 100%;
+  z-index: 1;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  position: relative; /* Pour phase-img2 position: absolute */
+}
+
+.phase-divider {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+  color: #00f2ff;
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
+  font-weight: bold;
+  z-index: 1;
+  line-height: 1;
+}
+
+.phase-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+.day-card, .day-card2 {
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+}
+
+
+/* SUPPRIMEZ CE BLOC COMPLET */
+/* Il cause le problème de décalage */
+/*
+@media (min-width: 951px) {
+  .day-card2 {
+    margin-right: 230px; 
+  }
+}
+*/
+
+/* À LA PLACE, créez un style spécifique pour day4 seulement */
+@media (min-width: 951px) {
+  /* Pour day4 seulement dans la phase dev-phase */
+  .dev-phase .day-card2 {
+    margin-right: 230px;
+  }
+  
+  /* Pour day2 dans le conteneur .day2, on le centre */
+  .day2 .day-card2 {
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
+.footer-img {
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 100px;
+  height: auto;
+}
+
+/* RESPONSIVE BREAKPOINT */
+@media (max-width: 950px) {
+  .agenda-page {
+    padding: 40px 15px;
+  }
+  
+  .agenda-title {
+    width: 264px;
+  }
+  
+  .phase-row {
+    gap: 20px;
+    justify-items: center;
+    margin-bottom: 0px;
+  }
+
+  .phase-sidebar {
+    justify-content: center;
+    margin-bottom: 0px;
+  }
+
+  .phase-img {
+    max-width: 140px;
+  }
+
+  .phase-img2 {
+    position: static;
+    display: block;
+  }
+
+  .day-card2 {
+    margin-right: 0;
+  }
+
+  .phase-main {
+    gap: 30px;
+  }
+  
+  .timeline-wrapper {
+    gap: 15px;
+  }
+
+  .timeline-wrapper::before {
+    left: 50%;
+  }
+  
+  /* Pour mobile, tous les day-card2 sont centrés */
+  .dev-phase .day-card2 {
+    margin-right: 0;
+  }
+}
